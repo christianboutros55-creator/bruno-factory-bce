@@ -162,6 +162,131 @@
     </div>
   </section>
 
+  <section id="clients-section" class="bg-slate-50 border-t border-slate-200 py-16 scroll-mt-24">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#0057B8] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+          Trusted Since 2005
+        </span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">Our Clients</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Trusted by leading contractors, hospitality brands, industrial facilities, and institutions across Lebanon and worldwide.
+        </p>
+      </div>
+      <div class="max-w-md mx-auto">
+        <input type="search" id="clientSearch" placeholder="Search clients or location..." onkeyup="filterClients()"
+          class="w-full h-11 px-4 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0057B8] shadow-sm" />
+      </div>
+      <div id="clientsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </div>
+  </section>
+
+  <script>
+    const brunoClients = [
+      { name: "A.R. Hourie Enterprises", location: "" },
+      { name: "ABC", location: "" },
+      { name: "Al-Bonian Engineering Consultant", location: "" },
+      { name: "Al-Zaghloul (الزغلول)", location: "" },
+      { name: "Beirut Souks", location: "Beirut" },
+      { name: "Blanc Bleu", location: "" },
+      { name: "Bonjus", location: "" },
+      { name: "BUTEC", location: "" },
+      { name: "Calormansi SAL", location: "Dbayeh" },
+      { name: "Canaille", location: "" },
+      { name: "CAT Contracting", location: "" },
+      { name: "Cat & Mouth (Quality Catering Services)", location: "" },
+      { name: "Cezanne", location: "" },
+      { name: "Chaddad Group S.A.R.L.", location: "" },
+      { name: "City Centre (سيتي سنتر)", location: "" },
+      { name: "City Mall S.A.L.", location: "" },
+      { name: "Comfort Systems S.A.L.", location: "" },
+      { name: "Cortas Canning & Refrigerating Company S.A.L.", location: "" },
+      { name: "Crepaway", location: "" },
+      { name: "Danols S.A.L.", location: "" },
+      { name: "Diet Delights S.A.L.", location: "" },
+      { name: "Energreen Contracting / S.A.R.L.", location: "" },
+      { name: "Faraj Steel S.A.L.", location: "" },
+      { name: "Folda", location: "" },
+      { name: "G & R Trading (Wooden)", location: "Adma" },
+      { name: "Gemayel Frères S.A.L.", location: "" },
+      { name: "Ghandour & Sons", location: "" },
+      { name: "Hospital St. Georges", location: "" },
+      { name: "Icon Contracting", location: "" },
+      { name: "INDEVCO Plastics", location: "" },
+      { name: "Kanz Beit Al Baraka", location: "" },
+      { name: "Kibitz", location: "" },
+      { name: "Kitchen Management", location: "" },
+      { name: "Le Pelican Yacht Club", location: "" },
+      { name: "Le Relais de l'Entrecôte", location: "" },
+      { name: "Les Bonvivant", location: "" },
+      { name: "Libby's", location: "" },
+      { name: "Light Crisp S.A.L.", location: "" },
+      { name: "Lost Management", location: "" },
+      { name: "Lou Bronion", location: "" },
+      { name: "MAPMAR S.A.C.", location: "" },
+      { name: "Marina Tower", location: "" },
+      { name: "Med Coast", location: "" },
+      { name: "Moulin D'or Libanaise S.A.R.L.", location: "" },
+      { name: "MP Projects (My Projects)", location: "" },
+      { name: "MSP", location: "" },
+      { name: "Mtanios Trading S.A.L.", location: "" },
+      { name: "Nasma", location: "" },
+      { name: "Outdoor Experts", location: "" },
+      { name: "Papel Digital Media S.A.L.", location: "" },
+      { name: "Phoenicia Beirut (InterContinental)", location: "Beirut" },
+      { name: "Power Cranes S.A.R.L.", location: "" },
+      { name: "Proclima S.A.R.L.", location: "" },
+      { name: "Professionnel Froid et Climatisation", location: "" },
+      { name: "Rainier Freiji (JIG Holding)", location: "" },
+      { name: "RC Cola", location: "" },
+      { name: "Régie Libanaise des Tabacs et Tombacs (RLTT)", location: "" },
+      { name: "Royal Gourmet", location: "" },
+      { name: "Sama Beirut", location: "Beirut" },
+      { name: "Sannine", location: "" },
+      { name: "Sofi de France (Sofie de France)", location: "" },
+      { name: "Spinneys", location: "" },
+      { name: "SUD Restobar", location: "" },
+      { name: "Tech Electric EST", location: "" },
+      { name: "Totssy Robotics", location: "" },
+      { name: "Trade Base", location: "" },
+      { name: "Tripple S S.A.L.", location: "" },
+      { name: "Uniteol Investment Group S.A.L.", location: "" },
+      { name: "Univest", location: "" },
+      { name: "UNRWA (الأونروا)", location: "" },
+      { name: "UPS", location: "" },
+      { name: "Villa Haret Sakher (Mr. Faisal Frem)", location: "Haret Sakher" },
+      { name: "Wooden Bakery S.A.L.", location: "" },
+      { name: "X-tra", location: "" },
+      { name: "الشركة الوطنية لصناعة النايلون والسلوفان ش.م.م", location: "" },
+      { name: "الشيخ فيصل فريم", location: "" },
+      { name: "حسين عساف", location: "" },
+      { name: "شركة المعرض الصناعي والميكانيكي ش.م.م.", location: "" },
+      { name: "عادل بو حبيب وشركاه", location: "" },
+      { name: "فادي رزق الله", location: "" },
+      { name: "مؤسسة جورج مكوكجي لزجاج السيارات", location: "" },
+      { name: "نقولا نقولا للتعهدات الميكانيكية", location: "Zahle (per invoices)" }
+    ];
+
+    function renderClients(list) {
+      const grid = document.getElementById("clientsGrid");
+      if (!grid) return;
+      grid.innerHTML = list.map(c => `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:border-[#0057B8] transition-colors">
+          <div class="font-semibold text-slate-900 text-sm">${c.name}</div>
+          ${c.location ? `<div class="text-xs text-slate-500 mt-1">📍 ${c.location}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function filterClients() {
+      const q = (document.getElementById("clientSearch")?.value || "").toLowerCase();
+      renderClients(brunoClients.filter(c =>
+        c.name.toLowerCase().includes(q) || c.location.toLowerCase().includes(q)
+      ));
+    }
+
+    renderClients(brunoClients);
+  </script>
   <section id="contact-section" class="bg-white border-t border-slate-200 py-10 mt-6">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
       <div class="space-y-4">
