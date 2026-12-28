@@ -484,5 +484,25 @@ if (restoreY !== null) {
   setTimeout(() => window.scrollTo(0, restoreY), 50);
 }
 </script>
+<script>
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href]');
+    if (!link || typeof gtag !== 'function') return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:')) {
+      gtag('event', 'conversion', {
+        send_to: 'AW-18661830327',
+        event_category: 'contact',
+        event_label: href
+      });
+    } else if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+      gtag('event', 'conversion', {
+        send_to: 'AW-18661830327',
+        event_category: 'whatsapp',
+        event_label: href
+      });
+    }
+  });
+</script>
 </body>
 </html>
